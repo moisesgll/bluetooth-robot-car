@@ -6,7 +6,7 @@ This project consists of a mobile robotic vehicle controlled wirelessly through 
 
 The system uses two continuous-rotation servos for movement, an HC-SR04 ultrasonic sensor for obstacle detection, and an LED signaling system to indicate movement direction and obstacle conditions.
 
-The vehicle can move forward, backward, turn left, turn right, and stop through commands received via Bluetooth. An obstacle detection mechanism prevents forward movement when an object is detected within a predefined safety distance.
+The vehicle supports forward, backward, left, right, and stop commands through Bluetooth communication. An obstacle detection mechanism prevents forward movement when an object is detected within a predefined safety distance.
 
 ## Features
 
@@ -37,38 +37,39 @@ The vehicle can move forward, backward, turn left, turn right, and stop through 
 
 ## System Architecture
 
-The robot operates through three main subsystems:
+The robotic vehicle operates through three main subsystems.
 
 ### 1. Bluetooth Communication
 
-The HC-05 module establishes serial communication with the Arduino using SoftwareSerial.
+The HC-05 module establishes serial communication with the Arduino using the SoftwareSerial library.
 
-The system receives movement commands and processes them to control the servomotors.
+The system receives commands and processes them to control the servomotors.
 
 Supported commands:
 
 | Command | Action |
 |---|---|
-| F | Forward |
-| B | Backward |
-| L | Turn Left |
-| R | Turn Right |
+| F | Move forward |
+| B | Move backward |
+| L | Turn left |
+| R | Turn right |
 | S | Stop |
 
 Both uppercase and lowercase commands are accepted. Whitespace characters are ignored.
 
 ### 2. Motor Control
 
-Two continuous-rotation servos are used to control the robot's movement.
+Two continuous-rotation servos control the vehicle's movement.
 
-The system implements:
+The implemented movements include:
 
 - Forward movement.
 - Backward movement.
-- Left and right turns.
+- Left turn.
+- Right turn.
 - Motor stopping.
 
-Independent stop values are configured to compensate for differences between the two servos:
+Independent stop values are configured to compensate for differences between the two servos.
 
 | Servo | Stop Calibration |
 |---|---:|
@@ -77,7 +78,7 @@ Independent stop values are configured to compensate for differences between the
 
 ### 3. Ultrasonic Obstacle Detection
 
-The HC-SR04 sensor continuously measures the distance to nearby objects.
+The HC-SR04 sensor measures the distance to nearby objects.
 
 The system uses the following parameters:
 
@@ -91,13 +92,13 @@ When an obstacle is detected within the configured distance:
 
 - The robot stops if it is moving forward.
 - Further forward commands are blocked.
-- A visual warning is provided through the front white LEDs.
+- The front white LEDs blink as a visual warning.
 
-The vehicle does not autonomously navigate around obstacles; it prevents forward movement while the obstacle remains detected.
+The vehicle does not autonomously navigate around obstacles; it prevents forward movement while an obstacle remains detected.
 
 ## LED Signaling System
 
-The robot uses six LEDs to communicate its current operating state.
+Six LEDs provide visual feedback according to the vehicle's operating state.
 
 | LED | Behavior |
 |---|---|
@@ -109,38 +110,41 @@ The robot uses six LEDs to communicate its current operating state.
 
 The blinking interval is configured to 300 ms.
 
-## Software and Libraries
-
-- Arduino IDE
-- Arduino C/C++
-- Servo Library
-- SoftwareSerial Library
-- Bluetooth Serial Communication
-- HC-SR04 Ultrasonic Sensing
-
 ## Pin Configuration
 
 | Component | Arduino Pin |
-|---|---|
-| Bluetooth RX | 11 |
-| Bluetooth TX | 12 |
+|---|---:|
+| HC-05 RX (Arduino receives) | 11 |
+| HC-05 TX (Arduino transmits) | 12 |
 | Left Servo | 10 |
 | Right Servo | 9 |
-| Ultrasonic TRIG | 7 |
-| Ultrasonic ECHO | 8 |
+| HC-SR04 TRIG | 7 |
+| HC-SR04 ECHO | 8 |
 | Front White LEDs | 2, 3 |
 | Green Direction Indicators | 4, 5 |
 | Rear Red LEDs | 13, 6 |
 
 ## Physical Assembly
 
-Photographs of the assembled robotic vehicle will be included in this section to illustrate its mechanical construction and electronic components.
+The following photographs show the assembled robotic vehicle and its physical components.
+
+### Front View
+
+![Robot Front View](photos/auto_vista_frontal.jpeg)
+
+### Side View
+
+![Robot Side View](photos/auto_vista_lateral.jpeg)
+
+### Rear View
+
+![Robot Rear View](photos/auto_vista_trasera.jpeg)
 
 ## Video Demonstration
 
-A video demonstration of the robotic vehicle will be available here.
+Watch the robotic vehicle in operation, including its Bluetooth control and ultrasonic obstacle detection.
 
-[Watch the robot demonstration on YouTube](YOUTUBE_VIDEO_URL)
+[Watch the video demonstration on YouTube](https://youtu.be/chDJ0150poY)
 
 ## Project Structure
 
@@ -153,10 +157,28 @@ bluetooth-robot-car/
 │   └── robot_control.ino
 │
 └── photos/
-    ├── robot_front.jpg
-    ├── robot_side.jpg
-    └── robot_assembly.jpg
+    ├── auto_vista_frontal.jpeg
+    ├── auto_vista_lateral.jpeg
+    └── auto_vista_trasera.jpeg
 ```
+
+## Software and Libraries
+
+- Arduino IDE
+- Arduino C/C++
+- Servo Library
+- SoftwareSerial Library
+- Bluetooth Serial Communication
+- HC-SR04 Ultrasonic Sensing
+
+## Execution
+
+1. Open the Arduino project in Arduino IDE.
+2. Install the required Servo and SoftwareSerial libraries.
+3. Connect the hardware according to the pin configuration.
+4. Upload the program to the Arduino board.
+5. Establish a Bluetooth connection with the HC-05 module.
+6. Send movement commands to control the vehicle.
 
 ## Author
 
